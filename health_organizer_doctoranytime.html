@@ -1,0 +1,308 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  .root{font-family:system-ui,-apple-system,sans-serif;font-size:14px;background:#F0F2F5;max-width:360px;margin:0 auto;}
+  .hdr{background:#1B2E6B;padding:0 16px;}
+  .hdr-top{display:flex;align-items:center;gap:10px;padding:12px 0 10px;}
+  .hdr-logo-mark{width:28px;height:28px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+  .hdr-title{font-size:15px;font-weight:600;color:#fff;letter-spacing:-.2px;}
+  .hdr-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px;}
+  .tab-bar{display:flex;border-top:1px solid rgba(255,255,255,.12);}
+  .tab{flex:1;text-align:center;padding:9px 0 8px;font-size:12px;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:2px solid transparent;font-weight:500;}
+  .tab.active{color:#fff;border-bottom:2px solid #fff;}
+  .tab i{display:block;font-size:16px;margin-bottom:2px;}
+  .scroll{padding:12px 12px 32px;display:flex;flex-direction:column;gap:10px;}
+  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07);}
+  .card-hdr{padding:12px 14px 0;display:flex;align-items:center;justify-content:space-between;}
+  .card-title{font-size:13px;font-weight:600;color:#1B2E6B;display:flex;align-items:center;gap:6px;}
+  .card-title i{font-size:15px;color:#1B2E6B;opacity:.7;}
+  .card-edit{font-size:12px;color:#1B2E6B;font-weight:500;opacity:.7;}
+  .card-body{padding:10px 14px 13px;}
+  .divider{border:none;border-top:1px solid #F0F2F5;margin:8px 0;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+  .stat{background:#F5F7FA;border-radius:8px;padding:9px 11px;}
+  .stat-lbl{font-size:10px;color:#6B7280;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px;}
+  .stat-val{font-size:17px;font-weight:600;color:#1B2E6B;}
+  .stat-unit{font-size:11px;font-weight:400;color:#9CA3AF;margin-left:1px;}
+  .pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.1px;}
+  .p-green{background:#E6F4EE;color:#15693A;}
+  .p-amber{background:#FEF3C7;color:#92400E;}
+  .p-red{background:#FEE2E2;color:#991B1B;}
+  .p-navy{background:#EEF0F8;color:#1B2E6B;}
+  .p-gray{background:#F3F4F6;color:#374151;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #F3F4F6;}
+  .row:last-child{border-bottom:none;}
+  .row-lbl{font-size:12px;color:#6B7280;}
+  .row-val{font-size:13px;color:#111827;font-weight:500;}
+  .lab-row{padding:7px 0;border-bottom:1px solid #F3F4F6;}
+  .lab-row:last-child{border-bottom:none;}
+  .lab-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .lab-name{font-size:12px;color:#6B7280;}
+  .lab-val{font-size:13px;font-weight:600;color:#111827;}
+  .bar-track{height:5px;background:#F0F2F5;border-radius:3px;position:relative;}
+  .bar-fill{height:5px;border-radius:3px;position:absolute;top:0;left:0;}
+  .bn{background:#16A34A;}.bw{background:#D97706;}.bd{background:#DC2626;}
+  .bmark{position:absolute;top:-4px;width:2px;height:13px;background:#1B2E6B;border-radius:1px;}
+  .sug{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #F3F4F6;}
+  .sug:last-child{border-bottom:none;}
+  .sug-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;}
+  .sug-title{font-size:13px;font-weight:600;color:#111827;margin-bottom:2px;}
+  .sug-sub{font-size:11px;color:#6B7280;line-height:1.4;}
+  .qa-item{background:#F5F7FA;border-radius:9px;padding:10px 12px;margin-bottom:7px;cursor:pointer;border:1px solid #E5E7EB;}
+  .qa-item:last-child{margin-bottom:0;}
+  .qa-q{font-size:12px;font-weight:600;color:#1B2E6B;margin-bottom:3px;}
+  .qa-meta{font-size:11px;color:#9CA3AF;}
+  .rem{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F3F4F6;}
+  .rem:last-child{border-bottom:none;}
+  .rem-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .rem-text{flex:1;font-size:13px;color:#111827;}
+  .rem-time{font-size:11px;color:#9CA3AF;}
+  .doc-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #F3F4F6;}
+  .doc-row:last-child{border-bottom:none;}
+  .doc-ico{width:30px;height:30px;background:#EEF0F8;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;color:#1B2E6B;}
+  .doc-name{font-size:12px;color:#374151;line-height:1.3;}
+  .doc-date{font-size:10px;color:#9CA3AF;margin-top:1px;}
+  .followup{background:#1B2E6B;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+  .followup-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;}
+  .followup-sub{font-size:11px;color:rgba(255,255,255,.65);}
+  .member-card{background:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1.5px solid transparent;}
+  .member-card.active{border-color:#1B2E6B;}
+  .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;}
+  .shared-risk{background:#FEF3C7;border-radius:10px;padding:11px 13px;display:flex;gap:9px;align-items:flex-start;border:1px solid #FDE68A;}
+  .pane{display:none;}.pane.active{display:flex;flex-direction:column;gap:10px;}
+  .btn-outline{width:100%;margin-top:10px;padding:8px;font-size:12px;font-weight:600;color:#1B2E6B;background:#fff;border:1.5px solid #1B2E6B;border-radius:8px;cursor:pointer;}
+  .btn-dashed{width:100%;padding:9px;font-size:12px;color:#6B7280;background:#fff;border:1.5px dashed #D1D5DB;border-radius:10px;cursor:pointer;}
+</style>
+
+<div class="root">
+
+  <div class="hdr">
+    <div class="hdr-top">
+      <div style="display:flex;align-items:center;gap:8px;flex:1">
+        <div class="hdr-logo-mark"><i class="ti ti-clipboard-heart" style="font-size:16px;color:#1B2E6B"></i></div>
+        <div>
+          <div class="hdr-title">Health Organizer</div>
+          <div class="hdr-sub">Αλέξανδρος Π. · updated today</div>
+        </div>
+      </div>
+      <i class="ti ti-settings" style="font-size:20px;color:rgba(255,255,255,.7)"></i>
+    </div>
+    <div class="tab-bar">
+      <div class="tab active" id="tab-mine" onclick="sw('mine')"><i class="ti ti-user"></i>Mine</div>
+      <div class="tab" id="tab-family" onclick="sw('family')"><i class="ti ti-users"></i>Family</div>
+    </div>
+  </div>
+
+  <!-- MY PANE -->
+  <div id="pane-mine" class="pane active scroll">
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-id-badge"></i>Profile</div><span class="card-edit">Edit</span></div>
+      <div class="card-body">
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-lbl">Age</div><div class="stat-val">34<span class="stat-unit">yr</span></div></div>
+          <div class="stat"><div class="stat-lbl">Blood type</div><div class="stat-val">A<span class="stat-unit">+</span></div></div>
+          <div class="stat"><div class="stat-lbl">Weight</div><div class="stat-val">78<span class="stat-unit">kg</span></div></div>
+          <div class="stat"><div class="stat-lbl">Height</div><div class="stat-val">180<span class="stat-unit">cm</span></div></div>
+        </div>
+        <div style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px">Allergies</div>
+        <div class="tags"><span class="pill p-red">Penicillin</span><span class="pill p-amber">Pollen</span></div>
+        <hr class="divider">
+        <div style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px">Conditions</div>
+        <div class="tags"><span class="pill p-gray">Hypertension</span><span class="pill p-gray">Mild asthma</span></div>
+        <hr class="divider">
+        <div style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px">Current medications</div>
+        <div class="row"><span class="row-lbl">Amlodipine</span><span class="row-val">5 mg · daily</span></div>
+        <div class="row"><span class="row-lbl">Ventolin inhaler</span><span class="row-val">as needed</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-chart-line"></i>Lab results</div><span class="card-edit"><i class="ti ti-upload" style="font-size:12px"></i> Add</span></div>
+      <div class="card-body">
+        <div style="font-size:11px;color:#9CA3AF;margin-bottom:8px">Last panel: 12 Jan 2025</div>
+        <div class="lab-row">
+          <div class="lab-top"><span class="lab-name">Haemoglobin</span><div style="display:flex;align-items:center;gap:6px"><span class="lab-val">14.8 <span style="font-size:10px;font-weight:400;color:#9CA3AF">g/dL</span></span><span class="pill p-green">Normal</span></div></div>
+          <div class="bar-track"><div class="bar-fill bn" style="left:20%;width:60%"></div><div class="bmark" style="left:54%"></div></div>
+        </div>
+        <div class="lab-row">
+          <div class="lab-top"><span class="lab-name">LDL cholesterol</span><div style="display:flex;align-items:center;gap:6px"><span class="lab-val">138 <span style="font-size:10px;font-weight:400;color:#9CA3AF">mg/dL</span></span><span class="pill p-amber">Borderline</span></div></div>
+          <div class="bar-track"><div class="bar-fill bn" style="left:0;width:55%"></div><div class="bar-fill bw" style="left:55%;width:25%"></div><div class="bmark" style="left:72%"></div></div>
+        </div>
+        <div class="lab-row">
+          <div class="lab-top"><span class="lab-name">Ferritin</span><div style="display:flex;align-items:center;gap:6px"><span class="lab-val">18 <span style="font-size:10px;font-weight:400;color:#9CA3AF">ng/mL</span></span><span class="pill p-red">Low</span></div></div>
+          <div class="bar-track"><div class="bar-fill bd" style="left:0;width:15%"></div><div class="bar-fill bn" style="left:15%;width:55%"></div><div class="bmark" style="left:11%"></div></div>
+        </div>
+        <button class="btn-outline" onclick="sendPrompt('Explain my lab results in plain language')">View full history &amp; explanation ↗</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-sparkles"></i>Suggested for you</div></div>
+      <div class="card-body">
+        <div class="sug">
+          <div class="sug-ico" style="background:#FEE2E2"><i class="ti ti-heart-rate-monitor" style="color:#991B1B"></i></div>
+          <div style="flex:1"><div class="sug-title">Cardiology checkup</div><div class="sug-sub">Paternal cardiovascular history · 14 mo since last visit</div></div>
+          <span class="pill p-red">Urgent</span>
+        </div>
+        <div class="sug">
+          <div class="sug-ico" style="background:#FEF3C7"><i class="ti ti-flask" style="color:#92400E"></i></div>
+          <div style="flex:1"><div class="sug-title">Ferritin follow-up</div><div class="sug-sub">Retest in 6–8 weeks · values low</div></div>
+          <span class="pill p-amber">Soon</span>
+        </div>
+        <div class="sug">
+          <div class="sug-ico" style="background:#EEF0F8"><i class="ti ti-tooth" style="color:#1B2E6B"></i></div>
+          <div style="flex:1"><div class="sug-title">Annual dental visit</div><div class="sug-sub">Due in 2 months</div></div>
+          <span class="pill p-navy">Upcoming</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-message-question"></i>Questions from people like you</div></div>
+      <div class="card-body" style="padding-top:10px">
+        <div class="qa-item" onclick="sendPrompt('Can high LDL be managed with diet alone if I have a family history of heart disease?')">
+          <div class="qa-q">Can high LDL be managed with diet alone if I have a family history of heart disease?</div>
+          <div class="qa-meta">34 yr · M · Hypertension · 12 similar profiles answered</div>
+        </div>
+        <div class="qa-item" onclick="sendPrompt('What are the early symptoms of iron deficiency I should watch for?')">
+          <div class="qa-q">What are the early symptoms of iron deficiency I should watch for?</div>
+          <div class="qa-meta">30–35 yr · Low ferritin · 28 similar profiles answered</div>
+        </div>
+        <div class="qa-item" onclick="sendPrompt('How often should someone with mild asthma and hypertension see a GP?')">
+          <div class="qa-q">How often should someone with mild asthma and hypertension see a GP?</div>
+          <div class="qa-meta">Asthma · Hypertension · 19 similar profiles answered</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-bell"></i>Reminders</div><span class="card-edit">Manage</span></div>
+      <div class="card-body">
+        <div class="rem"><div class="rem-dot" style="background:#16A34A"></div><div class="rem-text">Amlodipine 5 mg</div><div class="rem-time">Daily · 09:00</div></div>
+        <div class="rem"><div class="rem-dot" style="background:#1B2E6B"></div><div class="rem-text">Blood panel retest</div><div class="rem-time">in 6 weeks</div></div>
+        <div class="rem"><div class="rem-dot" style="background:#D97706"></div><div class="rem-text">Cardiology appt prep</div><div class="rem-time">Tomorrow</div></div>
+        <div class="rem"><div class="rem-dot" style="background:#6B7280"></div><div class="rem-text">Dental visit</div><div class="rem-time">in 2 months</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="card-title"><i class="ti ti-file-description"></i>Documents</div><span class="card-edit"><i class="ti ti-upload" style="font-size:12px"></i> Upload</span></div>
+      <div class="card-body">
+        <div class="doc-row">
+          <div class="doc-ico"><i class="ti ti-file-type-pdf"></i></div>
+          <div style="flex:1"><div class="doc-name">Αιματολογικές εξετάσεις</div><div class="doc-date">Jan 2025 · by lab</div></div>
+          <span class="pill p-navy">PDF</span>
+        </div>
+        <div class="doc-row">
+          <div class="doc-ico"><i class="ti ti-file-type-pdf"></i></div>
+          <div style="flex:1"><div class="doc-name">Καρδιολόγος visit notes</div><div class="doc-date">Dec 2024 · by Dr. Κ. Παπαδόπουλος</div></div>
+          <span class="pill p-navy">PDF</span>
+        </div>
+        <div class="doc-row">
+          <div class="doc-ico"><i class="ti ti-photo"></i></div>
+          <div style="flex:1"><div class="doc-name">Συνταγή Ventolin</div><div class="doc-date">Nov 2024 · uploaded by you</div></div>
+          <span class="pill p-gray">IMG</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="followup">
+      <i class="ti ti-calendar-check" style="font-size:22px;color:#fff;flex-shrink:0;opacity:.9"></i>
+      <div style="flex:1">
+        <div class="followup-title">Post-visit: Cardiologist · 15 May</div>
+        <div class="followup-sub">Add notes or upload files from your visit</div>
+      </div>
+      <i class="ti ti-chevron-right" style="color:rgba(255,255,255,.6);font-size:18px"></i>
+    </div>
+
+  </div>
+
+  <!-- FAMILY PANE -->
+  <div id="pane-family" class="pane scroll">
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="member-card active" id="mc-maria" onclick="sel('maria')">
+        <div class="av" style="width:42px;height:42px;background:#EEF0F8;color:#1B2E6B;font-size:13px">ΜΠ</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600;color:#111827">Μαρία Π. <span style="font-size:11px;font-weight:400;color:#9CA3AF">· Sister</span></div>
+          <div style="font-size:11px;color:#9CA3AF;margin-top:2px">31 yr · F · Updated 3 days ago</div>
+        </div>
+        <span class="pill p-amber">1 flag</span>
+      </div>
+      <div class="member-card" id="mc-nikos" onclick="sel('nikos')">
+        <div class="av" style="width:42px;height:42px;background:#E6F4EE;color:#15693A;font-size:13px">ΝΠ</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600;color:#111827">Νίκος Π. <span style="font-size:11px;font-weight:400;color:#9CA3AF">· Brother</span></div>
+          <div style="font-size:11px;color:#9CA3AF;margin-top:2px">28 yr · M · Updated 1 month ago</div>
+        </div>
+        <span class="pill p-green">OK</span>
+      </div>
+      <button class="btn-dashed"><i class="ti ti-plus" style="font-size:13px;margin-right:4px;vertical-align:-1px"></i>Add family member</button>
+    </div>
+
+    <div id="member-detail"></div>
+
+  </div>
+
+</div>
+
+<script>
+const M={
+  maria:{av:'ΜΠ',avBg:'#EEF0F8',avC:'#1B2E6B',name:'Μαρία Π.',role:'Sister',age:31,sex:'F',bt:'B+',wt:58,
+    allergies:['Ibuprofen'],conditions:['Hypothyroidism'],meds:[{n:'Levothyroxine',d:'50 mcg · daily'}],
+    labs:[{name:'TSH',val:'6.2',unit:'mIU/L',st:'amber',lbl:'High',fn:'0%',wn:'45%',fw:'45%',ww:'30%',mk:'68%'},
+          {name:'Haemoglobin',val:'12.1',unit:'g/dL',st:'green',lbl:'Normal',fn:'20%',wn:'60%',fw:null,mk:'35%'}],
+    risk:'Both you and Μαρία share paternal cardiovascular risk. Her LDL should be monitored too.',
+    sugs:[{ico:'ti-flask',bg:'#FEF3C7',ic:'#92400E',t:'TSH recheck',s:'Elevated · endocrinologist follow-up',b:'p-amber',bt:'Soon'},
+          {ico:'ti-heart-rate-monitor',bg:'#FEE2E2',ic:'#991B1B',t:'Lipid panel',s:'Shared cardiovascular family history',b:'p-red',bt:'Recommended'}],
+    qa:[{q:'Can hypothyroidism affect cholesterol levels?',m:'31 yr · F · Hypothyroidism'},
+        {q:'What are normal TSH ranges during treatment?',m:'30–35 yr · F · Levothyroxine'}]},
+  nikos:{av:'ΝΠ',avBg:'#E6F4EE',avC:'#15693A',name:'Νίκος Π.',role:'Brother',age:28,sex:'M',bt:'0+',wt:72,
+    allergies:[],conditions:[],meds:[],
+    labs:[{name:'Haemoglobin',val:'15.4',unit:'g/dL',st:'green',lbl:'Normal',fn:'20%',wn:'60%',fw:null,mk:'60%'},
+          {name:'LDL cholesterol',val:'102',unit:'mg/dL',st:'green',lbl:'Normal',fn:'0%',wn:'55%',fw:null,mk:'42%'}],
+    risk:'Νίκος shares the paternal cardiovascular risk. A lipid panel is recommended once he turns 30.',
+    sugs:[{ico:'ti-heart-rate-monitor',bg:'#EEF0F8',ic:'#1B2E6B',t:'Lipid panel at 30',s:'Preventive · cardiovascular family history',b:'p-navy',bt:'Upcoming'}],
+    qa:[{q:'At what age should men with family heart history start screening?',m:'28 yr · M · Cardiovascular family history'},
+        {q:'Are there lifestyle changes that lower cardiovascular risk in your 20s?',m:'25–30 yr · M · 14 similar profiles'}]}
+};
+
+function labBar(l){
+  let f=`<div class="bar-fill bn" style="left:${l.fn};width:${l.wn}"></div>`;
+  if(l.fw)f+=`<div class="bar-fill bw" style="left:${l.fw};width:${l.ww}"></div>`;
+  return`<div class="lab-row"><div class="lab-top"><span class="lab-name">${l.name}</span><div style="display:flex;align-items:center;gap:6px"><span class="lab-val">${l.val} <span style="font-size:10px;font-weight:400;color:#9CA3AF">${l.unit}</span></span><span class="pill p-${l.st}">${l.lbl}</span></div></div><div class="bar-track">${f}<div class="bmark" style="left:${l.mk}"></div></div></div>`;
+}
+
+function render(id){
+  const m=M[id];
+  const al=m.allergies.length?m.allergies.map(a=>`<span class="pill p-red">${a}</span>`).join(''):`<span style="font-size:12px;color:#9CA3AF">None</span>`;
+  const co=m.conditions.length?m.conditions.map(c=>`<span class="pill p-gray">${c}</span>`).join(''):`<span style="font-size:12px;color:#9CA3AF">None</span>`;
+  const med=m.meds.length?m.meds.map(x=>`<div class="row"><span class="row-lbl">${x.n}</span><span class="row-val">${x.d}</span></div>`).join(''):`<div style="font-size:12px;color:#9CA3AF;padding:4px 0">None recorded</div>`;
+  const labs=m.labs.map(labBar).join('');
+  const sugs=m.sugs.map(s=>`<div class="sug"><div class="sug-ico" style="background:${s.bg}"><i class="ti ${s.ico}" style="color:${s.ic}"></i></div><div style="flex:1"><div class="sug-title">${s.t}</div><div class="sug-sub">${s.s}</div></div><span class="pill ${s.b}">${s.bt}</span></div>`).join('');
+  const qas=m.qa.map(q=>`<div class="qa-item" onclick="sendPrompt('${q.q}')"><div class="qa-q">${q.q}</div><div class="qa-meta">${q.m}</div></div>`).join('');
+  document.getElementById('member-detail').innerHTML=`
+    <div class="card"><div class="card-hdr"><div class="card-title" style="gap:9px"><div class="av" style="width:36px;height:36px;background:${m.avBg};color:${m.avC};font-size:12px">${m.av}</div><div><div style="font-size:14px;font-weight:600;color:#111827">${m.name}</div><div style="font-size:11px;color:#9CA3AF;font-weight:400">${m.role} · ${m.age} yr · ${m.sex}</div></div></div><span class="card-edit">Edit</span></div>
+    <div class="card-body"><div class="stat-grid"><div class="stat"><div class="stat-lbl">Blood type</div><div class="stat-val">${m.bt}</div></div><div class="stat"><div class="stat-lbl">Weight</div><div class="stat-val">${m.wt}<span class="stat-unit">kg</span></div></div></div><hr class="divider"><div style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px">Allergies</div><div class="tags">${al}</div><hr class="divider"><div style="font-size:10px;color:#6B7280;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px">Conditions</div><div class="tags">${co}</div></div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title"><i class="ti ti-pill"></i>Medications</div></div><div class="card-body">${med}</div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title"><i class="ti ti-chart-line"></i>Lab results</div><span class="card-edit"><i class="ti ti-upload" style="font-size:12px"></i> Add</span></div><div class="card-body">${labs}</div></div>
+    <div class="shared-risk"><i class="ti ti-dna" style="font-size:18px;color:#92400E;flex-shrink:0;margin-top:1px"></i><div style="font-size:12px;color:#92400E;line-height:1.5">${m.risk}</div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title"><i class="ti ti-sparkles"></i>Suggested for ${m.name.split(' ')[0]}</div></div><div class="card-body">${sugs}</div></div>
+    <div class="card"><div class="card-hdr"><div class="card-title"><i class="ti ti-message-question"></i>Questions for ${m.name.split(' ')[0]}</div></div><div class="card-body" style="padding-top:10px">${qas}</div></div>`;
+}
+
+function sel(id){
+  document.querySelectorAll('.member-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('mc-'+id).classList.add('active');
+  render(id);
+}
+function sw(tab){
+  ['mine','family'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('pane-'+t).classList.toggle('active',t===tab);
+  });
+}
+render('maria');
+</script>
